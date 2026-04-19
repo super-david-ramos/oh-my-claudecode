@@ -21,6 +21,7 @@ export { scientistAgent } from './scientist.js';
 export { exploreAgent } from './explore.js';
 export { tracerAgent } from './tracer.js';
 export { documentSpecialistAgent } from './document-specialist.js';
+export { retrospectiveAgent } from './retrospective.js';
 export { loadAgentPrompt };
 /**
  * Debugger Agent - Root-Cause Analysis & Debugging (Sonnet)

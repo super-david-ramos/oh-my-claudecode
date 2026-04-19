@@ -23,6 +23,7 @@ export { scientistAgent } from './scientist.js';
 export { exploreAgent } from './explore.js';
 export { tracerAgent } from './tracer.js';
 export { documentSpecialistAgent } from './document-specialist.js';
+export { retrospectiveAgent } from './retrospective.js';
 // Import base agents for use in getAgentDefinitions
 import { architectAgent } from './architect.js';
 import { designerAgent } from './designer.js';
@@ -36,6 +37,7 @@ import { scientistAgent } from './scientist.js';
 import { exploreAgent } from './explore.js';
 import { tracerAgent } from './tracer.js';
 import { documentSpecialistAgent } from './document-specialist.js';
+import { retrospectiveAgent } from './retrospective.js';
 // Re-export loadAgentPrompt (also exported from index.ts)
 export { loadAgentPrompt };
 // ============================================================
@@ -148,6 +150,7 @@ const AGENT_CONFIG_KEY_MAP = {
     'code-simplifier': 'codeSimplifier',
     critic: 'critic',
     'document-specialist': 'documentSpecialist',
+    retrospective: 'retrospective',
 };
 function getConfiguredAgentModel(name, config) {
     const key = AGENT_CONFIG_KEY_MAP[name];
@@ -205,6 +208,7 @@ export function getAgentDefinitions(options) {
         // COORDINATION
         // ============================================================
         critic: criticAgent,
+        retrospective: retrospectiveAgent,
         // ============================================================
         // BACKWARD COMPATIBILITY (Deprecated)
         // ============================================================

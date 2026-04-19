@@ -3,13 +3,13 @@
 
 # agents
 
-18 specialized AI agent definitions with 3-tier model routing for optimal cost and performance.
+19 specialized AI agent definitions with 3-tier model routing for optimal cost and performance.
 
 ## Purpose
 
 This directory defines all agents available in oh-my-claudecode:
 
-- **18 base agents** with default model assignments
+- **19 base agents** with default model assignments
 - **Tiered variants** (LOW/MEDIUM/HIGH) for smart routing
 - Prompts loaded dynamically from `/agents/*.md` files
 - Tools assigned based on agent specialization
@@ -27,6 +27,7 @@ This directory defines all agents available in oh-my-claudecode:
 | `writer.ts` | Technical documentation (Haiku) |
 | `vision.ts` | Visual/image analysis (Sonnet) |
 | `critic.ts` | Critical plan review (Opus) |
+| `retrospective.ts` | Transcript analysis & system evolution proposals (Opus) |
 | `analyst.ts` | Pre-planning analysis (Opus) |
 | `planner.ts` | Strategic planning (Opus) |
 | `qa-tester.ts` | CLI/service testing with tmux (Sonnet) |
@@ -42,7 +43,7 @@ This directory defines all agents available in oh-my-claudecode:
 The main registry is in `definitions.ts`:
 
 ```typescript
-// Get all 18 agents
+// Get all 19 agents
 const agents = getAgentDefinitions();
 
 // Each agent has:
@@ -75,6 +76,7 @@ const agents = getAgentDefinitions();
 | README/docs | `writer` | haiku | Read, Glob, Grep, Edit, Write |
 | Image analysis | `vision` | sonnet | Read, Glob, Grep |
 | Plan review | `critic` | opus | Read, Glob, Grep |
+| Session retrospective | `retrospective` | opus | Read, Glob, Grep, Bash, session_search |
 | Requirements analysis | `analyst` | opus | Read, Glob, Grep, WebSearch |
 | Strategic planning | `planner` | opus | Read, Glob, Grep, WebSearch |
 | CLI testing | `qa-tester` | sonnet | Bash, Read, Grep, Glob, TodoWrite |

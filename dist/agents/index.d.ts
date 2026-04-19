@@ -12,6 +12,7 @@ export { executorAgent, EXECUTOR_PROMPT_METADATA } from './executor.js';
 export { designerAgent, FRONTEND_ENGINEER_PROMPT_METADATA } from './designer.js';
 export { writerAgent, DOCUMENT_WRITER_PROMPT_METADATA } from './writer.js';
 export { criticAgent, CRITIC_PROMPT_METADATA } from './critic.js';
+export { retrospectiveAgent, RETROSPECTIVE_PROMPT_METADATA } from './retrospective.js';
 export { analystAgent, ANALYST_PROMPT_METADATA } from './analyst.js';
 export { plannerAgent, PLANNER_PROMPT_METADATA } from './planner.js';
 export { qaTesterAgent, QA_TESTER_PROMPT_METADATA } from './qa-tester.js';

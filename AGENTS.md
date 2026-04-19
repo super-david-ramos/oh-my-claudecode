@@ -150,6 +150,7 @@ Product Lane:
 
 Coordination:
 - `/prompts:critic`: Plan/design critical challenge
+- `/prompts:retrospective`: Transcript analysis → proposals for new/changed agents, skills, tools
 - `/prompts:vision`: Image/screenshot/diagram analysis
 </agent_catalog>
 

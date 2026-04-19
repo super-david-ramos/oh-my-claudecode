@@ -75,6 +75,9 @@ export interface PluginConfig {
         documentSpecialist?: {
             model?: string;
         };
+        retrospective?: {
+            model?: string;
+        };
     };
     features?: {
         parallelExecution?: boolean;

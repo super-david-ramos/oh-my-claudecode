@@ -115,6 +115,21 @@ ls -la "${CLAUDE_CONFIG_DIR:-$HOME/.claude}"/skills/ 2>/dev/null
 **Known plugin command names** (check commands/ for these):
 `ultrawork.md`, `deepsearch.md`
 
+### Step 7: Check Dev Checkout Dependencies
+
+Only relevant when the user is working inside a local OMC checkout (contributor workflow). Skip for end-users with the plugin installed.
+
+```bash
+# Detect if CWD is an OMC dev checkout (has the package.json + src/ layout)
+node -e "const f=require('fs');const p=require('path');try{const pkg=JSON.parse(f.readFileSync('package.json','utf8'));const isCheckout=pkg.name==='oh-my-claude-sisyphus'&&f.existsSync('src')&&f.existsSync('scripts');if(!isCheckout){console.log('NOT A DEV CHECKOUT');process.exit(0)}const hasNodeModules=f.existsSync('node_modules');const hasTsc=f.existsSync(p.join('node_modules','.bin','tsc'));if(!hasNodeModules){console.log('CRITICAL: node_modules missing — run npm install')}else if(!hasTsc){console.log('CRITICAL: node_modules present but tsc missing — run npm install')}else{console.log('OK: dev dependencies installed')}}catch{console.log('NOT A DEV CHECKOUT')}"
+```
+
+**Diagnosis**:
+- If `NOT A DEV CHECKOUT`: skip (CWD is not a contributor checkout)
+- If `CRITICAL: node_modules missing`: `npm run build` will fail with `sh: tsc: command not found`
+- If `CRITICAL: node_modules present but tsc missing`: partial install, needs reinstall
+- If `OK`: dev dependencies are ready
+
 ---
 
 ## Report Format
@@ -139,6 +154,7 @@ After running all checks, output a report:
 | Legacy Agents (~/.claude/agents/) | OK/WARN | ... |
 | Legacy Commands (~/.claude/commands/) | OK/WARN | ... |
 | Legacy Skills (~/.claude/skills/) | OK/WARN | ... |
+| Dev Dependencies (checkout only) | OK/CRITICAL/SKIP | ... |
 
 ### Issues Found
 1. [Issue description]
@@ -184,6 +200,16 @@ Fetch latest from GitHub and write to `${CLAUDE_CONFIG_DIR:-~/.claude}/CLAUDE.md
 ```
 WebFetch(url: "https://raw.githubusercontent.com/Yeachan-Heo/oh-my-claudecode/main/docs/CLAUDE.md", prompt: "Return the complete raw markdown content exactly as-is")
 ```
+
+### Fix: Missing Dev Dependencies (checkout only)
+
+If Step 7 reported CRITICAL, run `npm install` from the checkout root:
+
+```bash
+npm install
+```
+
+This populates `node_modules/` and makes `tsc` available for `npm run build`. First run takes ~30 seconds; subsequent runs are near-instant when lockfile matches.
 
 ### Fix: Legacy Curl-Installed Content
 
